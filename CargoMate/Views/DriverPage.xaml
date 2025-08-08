@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.DriverPage"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Image Source="driver.png" WidthRequest="40" HeightRequest="40"/>
+                <Label Text="Driver Dashboard"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"/>
+            </HorizontalStackLayout>
+
+            <!-- My Trips -->
+            <Border Stroke="#2563EB"
+                    StrokeThickness="1"
+                    BackgroundColor="#2563EB"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="15">
+
+                <Grid>
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMyTripsTapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="trip.png" WidthRequest="28" HeightRequest="28"/>
+                        <Label Text="View My Trips" FontSize="20" TextColor="White"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Add Payment -->
+            <Border Stroke="#22C55E"
+                    StrokeThickness="1"
+                    BackgroundColor="#22C55E"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="15">
+
+                <Grid>
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddPaymentTapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="ledger.png" WidthRequest="28" HeightRequest="28"/>
+                        <Label Text="Add Payment" FontSize="20" TextColor="White"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- View Earnings -->
+            <Border Stroke="#F59E0B"
+                    StrokeThickness="1"
+                    BackgroundColor="#F59E0B"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="15">
+
+                <Grid>
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnViewEarningsTapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="earnings.png" WidthRequest="28" HeightRequest="28"/>
+                        <Label Text="View Earnings" FontSize="20" TextColor="White"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Profile -->
+            <Border Stroke="#6366F1"
+                    StrokeThickness="1"
+                    BackgroundColor="#6366F1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="15">
+
+                <Grid>
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Image Source="profile.png" WidthRequest="28" HeightRequest="28"/>
+                        <Label Text="Profile" FontSize="20" TextColor="White"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Hardcoded Earnings Summary -->
+            <Frame CornerRadius="15" BackgroundColor="White" HasShadow="True" Padding="15">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Today's Earnings: ₹1200"
+                           FontSize="18"
+                           TextColor="Green"/>
+                    <Label Text="This Month's Salary: ₹15000"
+                           FontSize="18"
+                           TextColor="#1F2937"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CargoMate.Views.Login"
+             BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+            
+            <Image Source="login_logo.png"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Welcome to CargoMate"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"
+                   HorizontalOptions="Center"/>
+
+           
+            <Frame BackgroundColor="White"
+                   CornerRadius="20"
+                   Padding="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="15">
+
+                    
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="user_icon.png" WidthRequest="24" HeightRequest="24"/>
+                        <Entry x:Name="UsernameEntry"
+                               Placeholder="Username (admin/driver)"
+                               TextColor="#1F2937"
+                               PlaceholderColor="#9CA3AF"/>
+                    </HorizontalStackLayout>
+
+                    
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="lock_icon.png" WidthRequest="24" HeightRequest="24"/>
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               TextColor="#1F2937"
+                               PlaceholderColor="#9CA3AF"/>
+                    </HorizontalStackLayout>
+
+                    
+                    <Button Text="Login"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Clicked="OnLoginClicked"/>
+
+                    
+                    <Label x:Name="LoginMessage"
+                           TextColor="Red"
+                           IsVisible="False"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

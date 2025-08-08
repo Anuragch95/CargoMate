@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.PaymentsPage"
+    Title="Payments and Ledger"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Payments and Ledger"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Add Customer Payment -->
+            <Frame BorderColor="#ccc" CornerRadius="8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add Customer Payment" FontSize="18" FontAttributes="Bold"/>
+
+                    <Entry x:Name="CustomerNameEntry" Placeholder="Customer Name"/>
+                    <Entry x:Name="PaymentAmountEntry" Placeholder="Amount (₹)" Keyboard="Numeric"/>
+
+                    <Picker x:Name="PaymentModePicker" Title="Select Payment Mode">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Cash</x:String>
+                                <x:String>Online</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <!-- NEW: Driver Picker -->
+                    <Picker x:Name="DriverPicker" Title="Select Driver"/>
+
+                    <!-- NEW: Trip Picker -->
+                    <Picker x:Name="TripPicker" Title="Select Trip"/>
+
+                    <Button Text="Add Payment"
+                BackgroundColor="#22c55e"
+                TextColor="White"
+                Clicked="OnAddPaymentClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add Expense -->
+            <Frame BorderColor="#ccc" CornerRadius="8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add Expense" FontSize="18" FontAttributes="Bold"/>
+
+                    <Picker x:Name="ExpenseTypePicker" Title="Expense Type">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Diesel</x:String>
+                                <x:String>Toll</x:String>
+                                <x:String>EMI</x:String>
+                                <x:String>Maintenance</x:String>
+                                <x:String>Tyre</x:String>
+                                <x:String>Salary</x:String>
+                                <x:String>Bhatta</x:String>
+                                <x:String>Other</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="ExpenseAmountEntry" Placeholder="Amount (₹)" Keyboard="Numeric"/>
+
+                    <!-- NEW: Vehicle Picker -->
+                    <Picker x:Name="VehiclePicker" Title="Select Vehicle"/>
+
+                    <Button Text="Add Expense"
+                BackgroundColor="#ef4444"
+                TextColor="White"
+                Clicked="OnAddExpenseClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- Ledger List -->
+            <Label Text="Ledger (Payments and Expenses)" FontSize="20" FontAttributes="Bold" TextColor="#1F2937"/>
+
+            <CollectionView x:Name="LedgerCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#f3f4f6" CornerRadius="10" Padding="10" HasShadow="True">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Description}" FontSize="16" TextColor="#1F2937"/>
+                                <Button Text="Remove"
+                                        BackgroundColor="#dc2626"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        Clicked="OnRemoveEntryClicked"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Back to Dashboard"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="OnBackClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.DriverManagementPage"
+    Title="Driver Management"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Image Source="driver.png" WidthRequest="40" HeightRequest="40"/>
+                <Label Text="Driver Management"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"/>
+            </HorizontalStackLayout>
+
+            <!-- Add Driver Section -->
+            <Frame BackgroundColor="#052b72" CornerRadius="20" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Add New Driver"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="white"/>
+
+                    <Entry x:Name="DriverNameEntry" Placeholder="Driver Name"/>
+                    <Entry x:Name="DriverMobileEntry" Placeholder="Mobile Number" Keyboard="Telephone"/>
+
+                    <Picker x:Name="ShiftPicker" Title="Select Shift">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Day</x:String>
+                                <x:String>Night</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Picker x:Name="SalaryTypePicker" Title="Salary Type">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Fixed Monthly</x:String>
+                                <x:String>Per Trip</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="SalaryEntry" Placeholder="Salary Amount (₹)" Keyboard="Numeric"/>
+                    <Entry x:Name="BhattaEntry" Placeholder="Bhatta (₹ per Day/Trip)" Keyboard="Numeric"/>
+                    <Entry x:Name="ConductorNameEntry" Placeholder="Conductor Name"/>
+                    <Entry x:Name="ConductorSalaryEntry" Placeholder="Conductor Salary (₹)" Keyboard="Numeric"/>
+
+                    <Button Text="Add Driver"
+                            BackgroundColor="#22C55E"
+                            TextColor="White"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Clicked="OnAddDriverClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Drivers List -->
+            <Label Text="Drivers List" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"/>
+
+            <CollectionView x:Name="DriverCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#ddd"
+                               BackgroundColor="#052b72"
+                               CornerRadius="15"
+                               Padding="15"
+                               HasShadow="True">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding Number}" FontSize="14"/>
+                                <Label Text="{Binding Shift}" FontSize="14"/>
+                                <HorizontalStackLayout>
+                                    <Label Text="{Binding SalaryType}" FontSize="14"/>
+                                    <Label Text=": ₹" FontSize="14"/>
+                                    <Label Text="{Binding SalaryAmount}" FontSize="14"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="{Binding Bhatta}" FontSize="14"/>
+                                <Label Text="{Binding ConductorName}" FontSize="14"/>
+                                <Label Text="{Binding ConductorSalary}" FontSize="14"/>
+
+
+                                <Button Text="Remove"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        CornerRadius="12"
+                                        Clicked="OnRemoveDriverClicked"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Back Button -->
+            <Button Text="Back to Dashboard"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="OnBackClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

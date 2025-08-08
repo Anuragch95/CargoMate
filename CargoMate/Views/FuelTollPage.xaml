@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CargoMate.Views.FuelTollPage"
+             Title="Fuel and Toll Management">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Fuel and Toll Management"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Add Fuel Section -->
+            <Frame BorderColor="#ccc" CornerRadius="8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add Fuel Entry" FontSize="18" FontAttributes="Bold"/>
+
+                    <Entry x:Name="VehicleEntry" Placeholder="Vehicle Number"/>
+                    <Entry x:Name="LitresEntry" Placeholder="Diesel Litres" Keyboard="Numeric"/>
+                    <Entry x:Name="PricePerLitreEntry" Placeholder="Price per Litre" Keyboard="Numeric"/>
+
+                    <Button Text="Add Fuel"
+                            BackgroundColor="#22c55e"
+                            TextColor="White"
+                            Clicked="OnAddFuelClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add Toll Section -->
+            <Frame BorderColor="#ccc" CornerRadius="8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add Toll Entry" FontSize="18" FontAttributes="Bold"/>
+
+                    <Entry x:Name="TollVehicleEntry" Placeholder="Vehicle Number"/>
+                    <Entry x:Name="TollAmountEntry" Placeholder="Toll Amount (₹)" Keyboard="Numeric"/>
+
+                    <Button Text="Add Toll"
+                            BackgroundColor="#22c55e"
+                            TextColor="White"
+                            Clicked="OnAddTollClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Fuel & Toll Logs -->
+            <Label Text="Fuel and Toll Logs" FontSize="18" FontAttributes="Bold"/>
+
+            <CollectionView x:Name="LogCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#ddd" CornerRadius="8" Padding="10">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding}" FontSize="16"/>
+                                <Button Text="Remove"
+                                        BackgroundColor="Red"
+                                        TextColor="White"
+                                        Clicked="OnRemoveLogClicked"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Back to Dashboard" Clicked="OnBackClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.AdminPage"
+    BackgroundColor="#F3F4F6">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Header with Sidebar and Logout -->
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="10">
+                    <Image Source="menu.png"
+                           WidthRequest="30"
+                           HeightRequest="30">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSidebarClicked"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+
+                    <Label Text="Admin Dashboard"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           TextColor="#374151"/>
+
+
+                    <Image Source="logout.png"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           Grid.Column="2">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Grid>
+
+                <!-- Grid Menu Buttons with Card Elevation -->
+                <Grid ColumnDefinitions="*,*" 
+                      RowDefinitions="Auto,Auto,Auto" 
+                      ColumnSpacing="15" 
+                      RowSpacing="15">
+
+                    <!-- Vehicles -->
+                    <Frame Grid.Row="0" Grid.Column="0"
+                           CornerRadius="20" 
+                           HasShadow="True" 
+                           BackgroundColor="White"
+                           Padding="10">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnManageVehiclesClicked"/>
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                                <Image Source="tipper.png" WidthRequest="50" HeightRequest="50"/>
+                                <Label Text="Vehicles" TextColor="#1F2937" FontSize="16"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Drivers -->
+                    <Frame Grid.Row="0" Grid.Column="1"
+                           CornerRadius="20" 
+                           HasShadow="True" 
+                           BackgroundColor="White"
+                           Padding="10">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnManageDriversClicked"/>
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                                <Image Source="driver_white.png" WidthRequest="50" HeightRequest="50"/>
+                                <Label Text="Drivers" TextColor="#1F2937" FontSize="16"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Trips -->
+                    <Frame Grid.Row="1" Grid.Column="0"
+                           CornerRadius="20" 
+                           HasShadow="True" 
+                           BackgroundColor="White"
+                           Padding="10">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCreateTripClicked"/>
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                                <Image Source="trip_white.png" WidthRequest="50" HeightRequest="50"/>
+                                <Label Text="Trips" TextColor="#1F2937" FontSize="16"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Payments -->
+                    <Frame Grid.Row="1" Grid.Column="1"
+                           CornerRadius="20" 
+                           HasShadow="True" 
+                           BackgroundColor="White"
+                           Padding="10">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPaymentsClicked"/>
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                                <Image Source="payment.png" WidthRequest="50" HeightRequest="50"/>
+                                <Label Text="Payments" TextColor="#1F2937" FontSize="16"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Reports -->
+                    <Frame Grid.Row="2" Grid.ColumnSpan="2"
+                           CornerRadius="20" 
+                           HasShadow="True" 
+                           BackgroundColor="White"
+                           Padding="10">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnReportsClicked"/>
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                                <Image Source="reports_white.png" WidthRequest="50" HeightRequest="50"/>
+                                <Label Text="Reports" TextColor="#1F2937" FontSize="16"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="1"
+              BackgroundColor="#FFFFFF"
+              Padding="12"
+              ColumnDefinitions="*,*,*,*,*"
+              HeightRequest="65"
+              VerticalOptions="End"
+              Shadow="True">
+
+            <!-- Dashboard -->
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                <Image Source="dashboard_white.png" WidthRequest="24" HeightRequest="24"/>
+                <Label Text="Dashboard" FontSize="10" HorizontalTextAlignment="Center" TextColor="#1F2937"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDashboardTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Vehicles -->
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                <Image Source="tipper.png" WidthRequest="24" HeightRequest="24"/>
+                <Label Text="Vehicles" FontSize="10" HorizontalTextAlignment="Center" TextColor="#1F2937"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVehiclesTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Trips -->
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                <Image Source="trip_white.png" WidthRequest="24" HeightRequest="24"/>
+                <Label Text="Trips" FontSize="10" HorizontalTextAlignment="Center" TextColor="#1F2937"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTripsTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Payments -->
+            <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                <Image Source="payment.png" WidthRequest="24" HeightRequest="24"/>
+                <Label Text="Payments" FontSize="10" HorizontalTextAlignment="Center" TextColor="#1F2937"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPaymentsTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Profile -->
+            <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                <Image Source="user_icon.png" WidthRequest="24" HeightRequest="24"/>
+                <Label Text="Profile" FontSize="10" HorizontalTextAlignment="Center" TextColor="#1F2937"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

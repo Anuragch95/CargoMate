@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+    xmlns:views="clr-namespace:CargoMate.Views"
+    x:Class="CargoMate.DriverAppShell">
+
+    <TabBar>
+        <ShellContent Title="Dashboard"
+                      Icon="dashboard.png"
+                      ContentTemplate="{DataTemplate views:DriverPage}" />
+
+        <ShellContent Title="Trips"
+                      Icon="trip.png"
+                      ContentTemplate="{DataTemplate views:ViewTripsPage}" />
+
+        <ShellContent Title="Payments"
+                      Icon="ledger.png"
+                      ContentTemplate="{DataTemplate views:PaymentsPage}" />
+
+        <ShellContent Title="Earnings"
+                      Icon="earnings.png"
+                      ContentTemplate="{DataTemplate views:ReportsPage}" />
+
+        <ShellContent Title="Profile"
+                      Icon="profile.png"
+                      ContentTemplate="{DataTemplate views:AdminPage}" />
+    </TabBar>
+</Shell>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.UserPage"
+    BackgroundColor="#F9FAFB"
+    Title="Profile">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Profile Image -->
+            <Frame CornerRadius="100" WidthRequest="120" HeightRequest="120"
+                   BackgroundColor="#2563EB"
+                   HorizontalOptions="Center">
+                <Image Source="profile.png" WidthRequest="100" HeightRequest="100" VerticalOptions="Center" HorizontalOptions="Center"/>
+            </Frame>
+
+            <!-- User Info -->
+            <Label Text="CargoMate Admin"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="admin@example.com"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Role: Admin"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+            <BoxView HeightRequest="1" Color="#D1D5DB" />
+
+            <!-- User Details -->
+            <Frame CornerRadius="15" BackgroundColor="White" HasShadow="True" Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Mobile: +91 9876543210" FontSize="16"/>
+                    <Label Text="Total Trips: 124" FontSize="16"/>
+                    <Label Text="Pending Payments: ₹12,000" FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Button Text="RESET DATABASE"
+                    BackgroundColor="#EF4444"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="OnResetDatabaseClicked"/>
+            <!-- Logout Button -->
+            <Button Text="Logout"
+                    BackgroundColor="#EF4444"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnLogoutClicked"/>
+            
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.TripPage"
+    Title="Create Trip"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Image Source="trip.png" WidthRequest="40" HeightRequest="40"/>
+                <Label Text="Create New Trip"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"/>
+            </HorizontalStackLayout>
+
+            <!-- Trip Form -->
+            <Frame BackgroundColor="#052b72" CornerRadius="20" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Vehicle -->
+                    <HorizontalStackLayout Spacing="10" Padding="0,5">
+                        <Image Source="vehicle.png"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               VerticalOptions="Center"/>
+                        <Picker x:Name="VehiclePicker"
+                                Title="Select Vehicle"
+                                HorizontalOptions="FillAndExpand"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Driver -->
+                    <HorizontalStackLayout Spacing="10" Padding="0,5">
+                        <Image Source="driver_white.png"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               VerticalOptions="Center"/>
+                        <Picker x:Name="DriverPicker"
+                                Title="Select Driver"
+                                HorizontalOptions="FillAndExpand"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Conductor -->
+                    <HorizontalStackLayout Spacing="10" Padding="0,5">
+                        <Image Source="driver_white.png"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               VerticalOptions="Center"/>
+                        <Picker x:Name="ConductorPicker"
+                                Title="Select Conductor"
+                                HorizontalOptions="FillAndExpand"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Material -->
+                    <Picker x:Name="MaterialPicker"
+                            Title="Material"/>
+
+                    <!-- Quantity -->
+                    <Entry x:Name="QuantityEntry"
+                           Placeholder="Quantity (Tons)"
+                           Keyboard="Numeric"/>
+
+                    <!-- Source -->
+                    <Entry x:Name="SourceEntry"
+                           Placeholder="Source (Stone Crusher / Ret Khadan)"/>
+
+                    <!-- Destination -->
+                    <Entry x:Name="DestinationEntry"
+                           Placeholder="Destination"/>
+
+                    <!-- Fuel -->
+                    <Entry x:Name="FuelEntry"
+                           Placeholder="Fuel (Litres)"
+                           Keyboard="Numeric"/>
+
+                    <!-- Fuel Cost -->
+                    <Entry x:Name="FuelCostEntry"
+                           Placeholder="Fuel Cost (₹)"
+                           Keyboard="Numeric"/>
+
+                    <!-- Toll -->
+                    <Entry x:Name="TollEntry"
+                           Placeholder="Toll Amount (₹)"
+                           Keyboard="Numeric"/>
+
+                    <!-- Create Trip Button -->
+                    <Button Text="Create Trip"
+                            BackgroundColor="#22C55E"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Clicked="OnCreateTripClicked"/>
+
+                    <Button Text="View Trips"
+                            BackgroundColor="#6366F1"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Clicked="OnViewTripsClicked"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Back Button -->
+            <Button Text="Back to Dashboard"
+                    CornerRadius="15"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Clicked="OnBackClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

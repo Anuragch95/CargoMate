@@ -1,0 +1,75 @@
+<Shell 
+    x:Class="CargoMate.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CargoMate.Views"
+    Shell.FlyoutBehavior="Flyout"
+    BackgroundColor="#1E1E2F">
+
+    <!-- Header -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#2563EB" Padding="20">
+            <VerticalStackLayout>
+                <Image Source="profile_white.png" WidthRequest="80" HeightRequest="80" HorizontalOptions="Center"/>
+                <Label Text="CargoMate Admin"
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+                <Label Text="admin@example.com"
+                       FontSize="12"
+                       TextColor="#D1D5DB"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!--  Dashboard -->
+    <FlyoutItem Title="Dashboard" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Dashboard"
+                      Icon="dashboard_white.png"
+                      ContentTemplate="{DataTemplate local:AdminPage}"/>
+        
+    </FlyoutItem>
+
+    <!-- Vehicle -->
+    <FlyoutItem Title="Vehicles" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Vehicle Management"
+                      Icon="tipper.png"
+                      ContentTemplate="{DataTemplate local:VehicleManagementPage}" />
+    </FlyoutItem>
+
+    <!--  Driver -->
+    <FlyoutItem Title="Drivers" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Driver Management"
+                      Icon="driver_white.png"
+                      ContentTemplate="{DataTemplate local:DriverManagementPage}" />
+    </FlyoutItem>
+
+    <!--  Trips -->
+    <FlyoutItem Title="Trips" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Trips"
+                      Icon="trip_white.png"
+                      ContentTemplate="{DataTemplate local:TripPage}" />
+    </FlyoutItem>
+
+    <!--  Payments -->
+    <FlyoutItem Title="Payments" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Payments"
+                      Icon="payment.png"
+                      ContentTemplate="{DataTemplate local:PaymentsPage}" />
+    </FlyoutItem>
+
+    <!--  Reports -->
+    <FlyoutItem Title="Reports" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Reports"
+                      Icon="reports_white.png"
+                      ContentTemplate="{DataTemplate local:ReportsPage}" />
+    </FlyoutItem>
+
+    <!--  Logout -->
+    <MenuItem Text="Logout"
+              IconImageSource="logout_white.png"
+              Clicked="OnLogoutClicked"
+              />
+</Shell>

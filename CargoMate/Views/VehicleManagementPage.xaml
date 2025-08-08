@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CargoMate.Views.VehicleManagementPage"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Image Source="vehicle.png" WidthRequest="40" HeightRequest="40"/>
+                <Label Text="Vehicle Management"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"/>
+            </HorizontalStackLayout>
+
+            <!-- Add Vehicle Form -->
+            <Frame BackgroundColor="#052b72" CornerRadius="20" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Add New Vehicle" FontSize="20" FontAttributes="Bold"/>
+
+                    <Entry x:Name="VehicleNumberEntry"
+                           Placeholder="Vehicle Number (e.g., MH04AB1234)"/>
+
+                    <Picker x:Name="VehicleTypePicker"
+                            Title="Select Vehicle Type">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>10-Wheel Hyva</x:String>
+                                <x:String>12-Wheel Hyva</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="MileageEntry"
+                           Placeholder="Mileage (km/l)" 
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="EmiEntry"
+                           Placeholder="EMI Amount (₹)"
+                           Keyboard="Numeric"/>
+
+                    <Button Text="Add Vehicle"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Clicked="OnAddVehicleClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Vehicles List -->
+            <Label Text="My Vehicles" 
+                   FontSize="20" 
+                    TextColor="Gray"
+                   FontAttributes="Bold"/>
+
+            <CollectionView x:Name="VehicleCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#ddd" 
+                               BackgroundColor="#052b72"
+                               CornerRadius="15"
+                               Padding="10"
+                               HasShadow="True">
+                            <VerticalStackLayout>
+
+                                <Label Text="{Binding VehicleNumber}" FontSize="16" TextColor="white"/>
+                                <Label Text="{Binding VehicleType}" FontSize="14"/>
+                                <Label Text="{Binding Mileage}" FontSize="14"/>
+                                <Label Text="{Binding EMI}" FontSize="12"/>
+                                <Button Text="Remove"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        Clicked="OnRemoveVehicleClicked"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

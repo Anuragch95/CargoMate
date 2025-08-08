@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CargoMate.Views.ReportsPage"
+             Title="Profit and Loss"
+             BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Profit and Loss Summary"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"
+                   HorizontalOptions="Center"/>
+
+            <!-- Filters Section -->
+            <Frame BorderColor="#E5E7EB" BackgroundColor="#052b72" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Filters" FontSize="18" FontAttributes="Bold" TextColor="Beige"/>
+
+                    <Picker x:Name="MonthPicker" Title="Select Month"/>
+                    <Picker x:Name="YearPicker" Title="Select Year"/>
+                    <Picker x:Name="VehiclePicker" Title="Select Vehicle"/>
+                    <Picker x:Name="DriverPicker" Title="Select Driver"/>
+                    <Picker x:Name="TripPicker" Title="Select Trip"/>
+
+                    <Button Text="Apply Filters"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnApplyFiltersClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Total Income -->
+            <Frame BackgroundColor="#D1FAE5" CornerRadius="12" Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Total Income (Payments)"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#065F46"/>
+                    <Label x:Name="IncomeLabel"
+                           Text="₹0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#065F46"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Total Expenses -->
+            <Frame BackgroundColor="#FEE2E2" CornerRadius="12" Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Total Expenses"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#B91C1C"/>
+                    <Label x:Name="ExpenseLabel"
+                           Text="₹0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#B91C1C"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Net Profit/Loss -->
+            <Frame BackgroundColor="#E0E7FF" CornerRadius="12" Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Net Profit / Loss"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#3730A3"/>
+                    <Label x:Name="ProfitLabel"
+                           Text="₹0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#3730A3"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Ledger Breakdown -->
+            <Label Text="Ledger Breakdown"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"/>
+
+            <CollectionView x:Name="LedgerCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#E5E7EB"
+                               BackgroundColor="White"
+                               CornerRadius="10"
+                               Padding="12"
+                               HasShadow="True">
+                            <Label Text="{Binding}" FontSize="16" TextColor="#374151"/>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Back to Dashboard"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnBackClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
